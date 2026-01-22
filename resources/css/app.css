@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fraunces', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-ink-50: #f5f7fb;
+    --color-ink-100: #e6ebf4;
+    --color-ink-200: #c9d4e6;
+    --color-ink-300: #a7b8d6;
+    --color-ink-400: #7b90be;
+    --color-ink-500: #5a6fa6;
+    --color-ink-600: #41538a;
+    --color-ink-700: #324070;
+    --color-ink-800: #243055;
+    --color-ink-900: #18203b;
+
+    --color-teal-50: #ecfdf9;
+    --color-teal-100: #c6fbef;
+    --color-teal-200: #93f4df;
+    --color-teal-300: #5be8cc;
+    --color-teal-400: #2fd4b5;
+    --color-teal-500: #17b99d;
+    --color-teal-600: #0e947f;
+    --color-teal-700: #0c7766;
+    --color-teal-800: #0b5e51;
+    --color-teal-900: #094b42;
+
+    --color-sun-50: #fff6e7;
+    --color-sun-100: #ffe7bf;
+    --color-sun-200: #ffd48a;
+    --color-sun-300: #ffba4d;
+    --color-sun-400: #ff9c1a;
+    --color-sun-500: #ff7b00;
+    --color-sun-600: #db5f00;
+    --color-sun-700: #b64800;
+    --color-sun-800: #8f3600;
+    --color-sun-900: #6d2a00;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-ink-900 antialiased;
+        font-family: var(--font-sans);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    a {
+        @apply transition-colors duration-200;
+    }
+}
+
+@layer components {
+    .section-padding {
+        @apply py-16 sm:py-20 lg:py-24;
+    }
+
+    .glass-panel {
+        @apply rounded-3xl border border-white/70 bg-white/80 shadow-xl shadow-ink-900/10 backdrop-blur;
+    }
+
+    .hero-grid {
+        background-image: radial-gradient(circle at 20% 20%, rgba(23, 185, 157, 0.15), transparent 45%),
+            radial-gradient(circle at 85% 10%, rgba(255, 123, 0, 0.18), transparent 40%),
+            radial-gradient(circle at 70% 80%, rgba(90, 111, 166, 0.18), transparent 45%);
+    }
+
+    .section-title {
+        @apply text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-900;
+    }
+
+    .section-kicker {
+        @apply text-xs uppercase tracking-[0.3em] text-ink-500 font-semibold;
+    }
+
+    .rich-text {
+        @apply text-base leading-relaxed text-ink-700;
+    }
+
+    .rich-text p {
+        @apply mb-4;
+    }
+
+    .rich-text h3 {
+        @apply text-2xl text-ink-900 mt-8 mb-3;
+    }
+
+    .rich-text ul {
+        @apply list-disc pl-6 mb-4 space-y-2;
+    }
+
+    .rich-text a {
+        @apply text-ink-900 underline decoration-sun-400/60 underline-offset-4;
+    }
+}
+
+@layer utilities {
+    .bg-noise {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(%23n)" opacity="0.08"/></svg>');
+    }
+
+    .text-shadow-soft {
+        text-shadow: 0 12px 32px rgba(16, 32, 64, 0.18);
+    }
+}
+
+@keyframes float-slow {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes fade-up {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}

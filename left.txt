@@ -1,0 +1,47 @@
+Here are the remaining collection field sets:
+
+blog_posts
+
+title (string)
+slug (string, unique)
+date (date/datetime)
+excerpt (text)
+content (rich text / wysiwyg)
+featured_image (file, image)
+author (string or relation to authors, optional)
+tags (json or m2m, optional)
+seo_title (string, optional)
+seo_description (text, optional)
+seo_image (file, image, optional)
+
+
+conditions
+
+title (string)
+slug (string, unique)
+summary (text)
+content (rich text / wysiwyg)
+icon (file, image)
+order (integer)
+resources (m2m relation to resources, optional)
+seo_title (string, optional)
+seo_description (text, optional)
+
+
+resources
+
+title (string)
+type (string) // e.g., PDF, Guideline, Report, Toolkit
+file (file)
+description (text)
+order (integer)
+Optional if you want sites/districts
+
+
+districts or sites
+
+name (string)
+description (text)
+map_link (string/URL)
+order (integer)
+If you want strict Directus field types + validation rules, I can list those too.
